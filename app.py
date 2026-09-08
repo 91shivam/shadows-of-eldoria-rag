@@ -6,17 +6,14 @@ import requests
 DEFAULT_FLOW_ID = "3c01654a-5b1d-4610-ad32-68bed96d1918"
 DEFAULT_LOCAL_URL = f"http://localhost:7860/api/v1/run/{DEFAULT_FLOW_ID}"
 
-default_url = (
-    st.secrets.get("LANGFLOW_URL")
-    if hasattr(st, "secrets") and "LANGFLOW_URL" in st.secrets
-    else os.getenv("LANGFLOW_URL", DEFAULT_LOCAL_URL)
-)
+def get_secret(key: str, default: str = "") -> str:
+    try:
+        return st.secrets.get(key, os.getenv(key, default))
+    except Exception:
+        return os.getenv(key, default)
 
-default_api_key = (
-    st.secrets.get("LANGFLOW_API_KEY")
-    if hasattr(st, "secrets") and "LANGFLOW_API_KEY" in st.secrets
-    else os.getenv("LANGFLOW_API_KEY", "")
-)
+default_url = get_secret("LANGFLOW_URL", DEFAULT_LOCAL_URL)
+default_api_key = get_secret("LANGFLOW_API_KEY", "")
 
 st.set_page_config(
     page_title="Shadows of Eldoria RAG",
