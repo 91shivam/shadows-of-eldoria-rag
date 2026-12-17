@@ -9,7 +9,7 @@ The flow is divided into two pipelines inside Langflow:
 1. **Ingestion Pipeline**
    - **Read File:** Loads uploaded source documents (`.pdf`, `.txt`, `.md`, `.docx`, etc.).
    - **Split Text:** Splits document text into chunks (`chunk_size=400`, `chunk_overlap=100`, separator `\n`).
-   - **Knowledge (Ingest Mode):** Generates embeddings using **Google Generative AI** (`gemini-embedding-001` / `gemini-embedding-2`) and stores vectors in a local **Chroma** knowledge base (`sample`).
+   - **Knowledge (Ingest Mode):** Generates embeddings using **Google Generative AI** (`gemini-embedding-001`) and stores vectors in a local **Chroma** knowledge base (`sample`).
 
 2. **Retrieval & Q&A Pipeline**
    - **Chat Input:** Accepts user queries from the Playground.
